@@ -15,8 +15,7 @@
       "networkmanager"
     ]
     ++ lib.optional config.systemModules.docker.enable "docker"
-    ++ lib.optional config.systemModules.virt.enable "libvirtd"
-    ++ lib.optional config.systemModules.virt.lab "lab-clients";
+    ++ lib.optional config.systemModules.virt.enable "libvirtd";
   };
 
   nix.registry.pls.flake = inputs.self;
@@ -26,15 +25,27 @@
     XDG_DATA_HOME = "$HOME/.local/share";
   };
 
-  services.solaar = {
+  programs.solaar = {
     enable = true;
-    window = "hide";
-    batteryIcons = "regular";
-    extraArgs = "";
+    userService = {
+      enable = true;
+      window = "hide";
+      batteryIcons = "symbolic";
+    };
   };
+
+  # services.solaar = {
+  #   enable = true;
+  #   window = "hide";
+  #   batteryIcons = "regular";
+  #   extraArgs = "";
+  # };
 
   environment.systemPackages = with pkgs; [
     reaper
+
+    opencode
+    opencode-claude-auth
 
     umu-launcher
     winetricks

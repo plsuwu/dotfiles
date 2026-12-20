@@ -2,7 +2,8 @@
 {
   imports = [
     ./virt
-
+    # ./noctalia
+    
     ./boot.nix
     ./display.nix
     ./docker.nix

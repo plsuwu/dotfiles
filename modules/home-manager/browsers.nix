@@ -22,7 +22,7 @@ let
 
   ffPrefs = {
     "app.update.auto" = false;
-    "extensions.autoDisableScopes" = 0;
+    # "extensions.autoDisableScopes" = 0;
     "toolkit.tabbox.switchByScrolling" = true;
     "zen.window-sync.enabled" = false;
     "zen.window-sync.prefer-unsynced-windows" = true;
@@ -66,7 +66,6 @@ in
             );
 
             SearchEngines = {
-              Default = "ddg";
               Add = [
                 {
                   Name = "nixpkgs packages";
@@ -98,7 +97,14 @@ in
                   IconURL = "https://twitch.tv/favicon.ico";
                   Alias = "@ttv";
                 }
+                {
+                  Name = "ddg-html";
+                  URLTemplate = "https://html.duckduckgo.com/html/?q={searchTerms}&b=";
+                  IconURL = "https://duckduckgo.com/static-pages/home-desktop/_next/static/media/favicon1.074yf3apr4i1k.png";
+                  Alias = "@ddg";
+                }
               ];
+              Default = "ddg-html";
             };
           };
         }

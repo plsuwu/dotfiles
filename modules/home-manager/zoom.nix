@@ -5,6 +5,7 @@
   ...
 }:
 let
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
   cfg = config.systemModules.zoom;
 in
 {
@@ -12,7 +13,7 @@ in
     enable = lib.mkEnableOption "zoom";
     createDesktopEntry = lib.mkOption {
       type = lib.types.bool;
-      default = pkgs.stdenv.isLinux;
+      default = isLinux;
       description = "creates an XDG desktop entry for Linux systems";
     };
   };

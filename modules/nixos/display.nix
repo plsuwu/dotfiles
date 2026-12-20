@@ -14,7 +14,13 @@ in
 
   config = lib.mkIf cfg.enable {
     services.gnome.gnome-keyring.enable = true;
-    services.dbus.packages = [ pkgs.gcr ];
+    services.dbus.packages = [ pkgs.gcr_4 ];
+
+    programs.gpu-screen-recorder.enable = true;
+    environment.systemPackages = [
+      pkgs.ddcutil
+      pkgs.bitwarden-cli
+    ];
 
     hardware = {
       graphics = {
@@ -23,12 +29,12 @@ in
 
       nvidia = {
         open = true;
-        
+
         # package = config.boot.kernelPackages.nvidiaPackages.latest;
         # ---------------------------------------------------------------------
         # TODO: Pin to nvidia-open v610.57.04 while we wait for changes
-        #       to make their way into nixpkgs. 
-        #       (See: 
+        #       to make their way into nixpkgs.
+        #       (See:
         #         - https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1227,
         #         - https://github.com/NixOS/nixpkgs/issues/554125)
         #
@@ -46,12 +52,12 @@ in
         # ```
         #
         package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
-          version = "610.57.04";
-          sha256_64bit = "sha256-suk1xmuDuwDAyFe8jg7g/VLekoa0DJzB7sKafOfrEW0=";
-          sha256_aarch64 = "sha256-QCefrMBCmpOwuOyXv1k5Gj0iB2CYlPgnG3JToUw/j54=";
-          openSha256 = "sha256-rQHOOOY4KL92Ww3KDwh+j4eGU7oNAH8LutZC5wmFnPo=";
-          settingsSha256 = "sha256-ZEMo8I8Zc2Tq6RVDNYpAH+f094dUaZiBqO+5f6lIjRI=";
-          persistencedSha256 = "sha256-aXmD2VY1RLlgAnlHhOUMWzvMyhI6JTClcFLm4imF/mA=";
+          version = "615.78.08";
+          sha256_64bit = "sha256-Pj9t3cLudnoIGFMAr3vjyyhuznZpjS3eNSRZl4LQf/4=";
+          sha256_aarch64 = "sha256-UHYBE1AYHoGgMfD9AS/jX+S+N8eCDWUft6qolK9Eejc=";
+          openSha256 = "sha256-HBINiOjL0ZJLIAJeNIBYHBnwgUXtNwPPtnFpAI1YwF4=";
+          settingsSha256 = "sha256-inDRpG02sdDgHmlqgu/DsgK8OFdOt1fZIYyXdhlGC/c=";
+          persistencedSha256 = "sha256-RzeR6Ldct6MUxjnXRyThdh5Y3jjMehTVg85MtwuWNX4=";
         };
 
         nvidiaSettings = true;

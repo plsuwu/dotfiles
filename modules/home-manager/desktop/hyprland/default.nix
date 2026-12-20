@@ -7,9 +7,10 @@
 let
   cfg = config.systemModules.desktop;
   luaPath = "src/dotfiles/modules/home-manager/desktop/hyprland/lua";
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
 in
 {
-  config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
+  config = lib.mkIf (cfg.enable && isLinux) {
     home = {
       activation.createScreenshotDirs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         mkdir -p ${config.home.homeDirectory}/Pictures/Screenshots

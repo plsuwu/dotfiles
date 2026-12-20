@@ -32,8 +32,8 @@ end
 local function ensure_floating()
 	local target = hl.get_active_window()
 	if target ~= nil and not target.floating then
-		if tags_contain("floatlocked", target.tags) then
-			hl.dispatch(hl.dsp.window.tag({ tag = "-floatlocked" }))
+		if tags_contain("f_lock", target.tags) then
+			hl.dispatch(hl.dsp.window.tag({ tag = "-f_lock" }))
 		else
 			hl.dispatch(hl.dsp.window.float({ action = "on" }))
 		end
@@ -54,9 +54,9 @@ hl.bind(chord(K.mod_shift, "Q"), hl.dsp.window.kill())
 hl.bind(chord(K.mod_shift, "P"), hl.dsp.window.pin())
 
 hl.bind(chord(K.mod, "mouse:272"), function()
-	hl.dispatch(hl.dsp.window.tag({ tag = "+floatlocked" }))
+	hl.dispatch(hl.dsp.window.tag({ tag = "+f_lock" }))
 	hl.dispatch(hl.dsp.window.float({ action = "off" }))
-end, { mouse = true, click = true })
+end, { click = true })
 
 hl.bind(chord(K.mod, "mouse:272"), function()
 	ensure_floating()

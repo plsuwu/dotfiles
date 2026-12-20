@@ -29,7 +29,6 @@ in
         protontricks
         gamescope
         gamemode
-        umu-launcher
       ];
 
       runners.wine.settings = {
@@ -40,12 +39,12 @@ in
         # system = {};
       };
     };
-    xdg.desktopEntries."net.lutris.Lutris" = {
-      name = "Lutris";
-      exec = "env WINEPREFIX=/data/shared/__gamedata/.main lutris %U";
-      icon = "net.lutris.Lutris";
-      categories = [ "Game" ];
-      mimeType = [ "x-scheme-handler/lutris" ];
-    };
+    # xdg.desktopEntries."net.lutris.Lutris" = {
+    #   name = "Lutris";
+    #   exec = "env WINEPREFIX=/data/shared/__gamedata/.main lutris %U";
+    #   icon = "net.lutris.Lutris";
+    #   categories = [ "Game" ];
+    #   mimeType = [ "x-scheme-handler/lutris" ];
+    # };
   };
 }

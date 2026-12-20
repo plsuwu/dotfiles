@@ -18,7 +18,10 @@ in
     firewall = {
       enable = lib.mkDefault true;
       logReversePathDrops = true;
+      allowedUDPPorts = [ 53 67 ];
       allowedTCPPorts = [
+        53
+
         5173
         4321
       ];
@@ -48,8 +51,8 @@ in
       config = mkOVPNPath "machines_au-2";
       autoStart = false;
     };
-    huntress2026 = {
-      config = mkOVPNPath "huntress2026";
+    htbArenaAU = {
+      config = mkOVPNPath "release_arena_au-release-1";
       autoStart = false;
     };
   };

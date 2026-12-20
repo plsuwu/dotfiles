@@ -11,12 +11,13 @@ in
     enable = lib.mkEnableOption "sshd";
     address = lib.mkOption {
       type = lib.types.str;
-      description = "sshd bind listener address";
+      description = "sshd bind address";
       default = "0.0.0.0";
     };
 
     port = lib.mkOption {
       type = lib.types.port;
+      description = "sshd bind port";
       default = 22;
     };
   };

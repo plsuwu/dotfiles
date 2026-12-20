@@ -83,6 +83,9 @@ in
 
       lemminx
       kdePackages.qtdeclarative
+
+      rPackages.languageserver
+      air-formatter
     ];
 
     programs.neovim = {

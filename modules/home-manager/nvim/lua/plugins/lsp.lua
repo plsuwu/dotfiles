@@ -73,6 +73,7 @@ return {
 				astro = {},
 				tailwindcss = {},
 				cssls = {},
+				r_language_server = {},
 
 				ts_ls = {},
 				svelte = {},

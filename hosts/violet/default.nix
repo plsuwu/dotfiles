@@ -17,6 +17,7 @@
     sound.enable = true;
     sshd.enable = true;
     virt.enable = true;
+    # noctalia.enable = true;
   };
 
   config = {

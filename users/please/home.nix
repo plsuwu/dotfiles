@@ -13,11 +13,11 @@ in
     lutris.enable = true;
 
     shell.enable = true;
-    quickshell.enable = true;
     nvim.enable = true;
     terminal.enable = true;
     browsers.enable = true;
     zoom.enable = true;
+    noctalia.enable = true;
   };
 
   config.home = {

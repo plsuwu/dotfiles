@@ -7,9 +7,10 @@
 }:
 let
   cfg = config.systemModules.desktop;
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
 in
 {
-  config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
+  config = lib.mkIf (cfg.enable && isLinux) {
     xdg.portal = {
       enable = true;
       configPackages = with pkgs; [

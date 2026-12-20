@@ -13,9 +13,10 @@ let
       wf-recorder --audio -g "$(${pkgs.slurp}/bin/slurp)" -f "$HOME/Videos/Recordings/r_$(date +%Y%m%d_%H%M%S).mp4" &
     fi
   '';
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
 in
 {
-  config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
+  config = lib.mkIf (cfg.enable && isLinux) {
     home.packages = [
       pkgs.grimblast
       pkgs.wf-recorder

@@ -1,25 +1,32 @@
 {
   description = "flake :)";
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nur.url = "github:nix-community/NUR";
-    solaar.url = "github:Svenum/Solaar-Flake/main";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nh = {
       url = "github:nix-community/nh";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    quickshell = {
-      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+    luciole.url = "github:noctalia-dev/luciole";
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    noctalia-plugins = {
+      url = "github:noctalia-dev/official-plugins";
+      flake = false;
+    };
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -29,7 +36,10 @@
       self,
       nixpkgs,
       home-manager,
-      solaar,
+      noctalia,
+      noctalia-plugins,
+      noctalia-greeter,
+      luciole,
       ...
     }@inputs:
     let
@@ -45,7 +55,6 @@
           inherit system;
           specialArgs = { inherit inputs; };
           modules = [
-            solaar.nixosModules.default
             {
               networking.hostName = host;
               nixpkgs.overlays = import ./overlays;

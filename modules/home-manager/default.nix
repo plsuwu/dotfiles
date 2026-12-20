@@ -10,6 +10,7 @@
     ./shell
     ./terminal
     ./vesktop
+    ./noctalia
 
     ./browsers.nix
     ./direnv.nix
@@ -20,7 +21,6 @@
 
   programs.mullvad-vpn.enable = true;
   home.packages = [
-    pkgs.codex
     pkgs.claude-code
   ]
   ++ (import ../../packages { inherit pkgs lib; });

@@ -25,7 +25,7 @@ in
         obs-vkcapture
         obs-vnc
         obs-pipewire-audio-capture
-        obs-advanced-masks
+        # obs-advanced-masks
         obs-livesplit-one
       ];
     };

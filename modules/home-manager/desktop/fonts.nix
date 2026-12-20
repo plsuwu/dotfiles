@@ -6,9 +6,10 @@
 }:
 let
   cfg = config.systemModules.desktop;
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
 in
 {
-  config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
+  config = lib.mkIf (cfg.enable && isLinux) {
     home.packages = with pkgs; [
       openmoji-color
       font-awesome_5
@@ -18,6 +19,9 @@ in
       nerd-fonts.iosevka
       nerd-fonts.symbols-only
 
+      noto-fonts
+      noto-fonts-color-emoji
+
       # fix broken chinese/japanese/.. font rendering in chromium derivatives
       noto-fonts-cjk-serif
       noto-fonts-cjk-sans
@@ -26,7 +30,7 @@ in
 
     fonts.fontconfig = {
       enable = true;
-      defaultFonts.emoji = [ "OpenMoji Color" ];
+      defaultFonts.emoji = [ "Noto Color Emoji" ];
     };
   };
 }

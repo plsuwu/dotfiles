@@ -8,7 +8,6 @@
   imports = [
     ./awww
     ./hyprland
-    ./quickshell
     ./swayimg
     ./waybar
 
@@ -22,18 +21,20 @@
     ./xdg.nix
   ];
 
-  options.systemModules.desktop = {
-    enable = lib.mkEnableOption "desktop";
+  options.systemModules = {
+    desktop.enable = lib.mkEnableOption "desktop";
   };
 
   config = lib.mkIf config.systemModules.desktop.enable {
     home.packages = with pkgs; [
+      aseprite
       spotify
       mpv
 
-      aseprite
+      pipewire
+      pulseaudio
+      pwvucontrol
+      crosspipe
     ];
-
-    services.remmina.enable = true;
   };
 }

@@ -1,3 +1,7 @@
+for i = 1, 10, 1 do
+  hl.workspace_rule({ workspace = tostring(i), persistent = true })
+end
+
 hl.window_rule({
 	match = {
 		class = "^(brave-nngceckbapebfimnlniiiahkandclblb-Default)$",
@@ -48,6 +52,7 @@ hl.window_rule({
 		class = "^(vesktop)$",
 	},
 	workspace = "10",
+	monitor = "DP-3",
 })
 
 hl.window_rule({

@@ -6,14 +6,10 @@
 }:
 let
   cfg = config.systemModules.desktop;
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
 in
 {
-  config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
-    # home.packages = with pkgs; [
-    #   papirus-folders
-    #   papirus-icon-theme
-    # ];
-    
+  config = lib.mkIf (cfg.enable && isLinux) {
     gtk = {
       enable = true;
       cursorTheme = {
@@ -43,10 +39,10 @@ in
     };
 
     home.pointerCursor = {
+      enable = true;
+      size = 32;
       package = pkgs.myramors;
       name = "myramors";
-      size = 32;
-      gtk.enable = true;
     };
   };
 }

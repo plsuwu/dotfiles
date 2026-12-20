@@ -36,10 +36,10 @@ let
       ];
     in
     map (m: "image/${m}") imgExts;
-
+  native = pkgs.stdenv.hostPlatform.isLinux;
 in
 {
-  config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
+  config = lib.mkIf (cfg.enable && native) {
     home.packages = [
       pkgs.swayimg
     ];
