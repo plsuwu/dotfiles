@@ -28,13 +28,14 @@ let
     tokyonight-nvim
     nvim-lspconfig
     nvim-web-devicons
-    nvim-lightbulb
-    nvim-code-action-menu
-    nvim-lsp-notify
-    nvim-notify
+    # nvim-code-action-menu
+
     fidget-nvim
     todo-comments-nvim
-    typescript-tools-nvim
+
+    grug-far-nvim
+    refactoring-nvim
+    nvim-lsp-file-operations
   ];
 
   packDir = pkgs.vimUtils.packDir {
@@ -53,39 +54,28 @@ in
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
       fd
-      jq
-      ripgrep
 
       python314
       python314Packages.python-lsp-server
       pyright
-
       tree-sitter
       luajit
       nodejs
       typescript
       bear
       clang-tools
-
       nixfmt
       stylua
       prettierd
       ruff
-
       nixd
       lua-language-server
-      typescript-language-server
       svelte-language-server
       rust-analyzer
-
       tailwindcss-language-server
       vscode-langservers-extracted
-
-      lemminx
       kdePackages.qtdeclarative
-
       rPackages.languageserver
-      air-formatter
     ];
 
     programs.neovim = {

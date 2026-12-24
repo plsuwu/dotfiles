@@ -1,5 +1,4 @@
 {
-  pkgs,
   lib,
   config,
   ...
@@ -19,7 +18,12 @@ in
       enable = true;
       enableCompletion = true;
       autosuggestion.enable = true;
-      defaultKeymap = null;
+
+      setOptions = [
+        "CASE_GLOB"
+        "HIST_REDUCE_BLANKS"
+        "HIST_VERIFY"
+      ];
 
       initContent =
         let
@@ -57,16 +61,15 @@ in
         enable = true;
         useFriendlyNames = true;
         plugins = [
-          "mattmc3/ez-compinit"
           "mattmc3/zephyr path:plugins/editor"
-          "mattmc3/zephyr path:plugins/history"
           "mattmc3/zephyr path:plugins/prompt"
           # "mattmc3/zephyr path:plugins/utility"
           # "mattmc3/zephyr path:plugins/compstyle"
-          "mattmc3/zephyr path:plugins/completion kind:defer"
+
+          # queues `compdef` calls until `compinit` runs, so deferring here would leave 
+          # them queueing forever
+          "mattmc3/zephyr path:plugins/completion"
           "zsh-users/zsh-completions kind:fpath path:src"
-          "zsh-users/zsh-history-substring-search"
-          "zsh-users/zsh-autosuggestions"
           "zdharma-continuum/fast-syntax-highlighting kind:defer"
         ];
       };

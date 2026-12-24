@@ -27,18 +27,10 @@ return {
 			end,
 		})
 
-		vim.api.nvim_create_autocmd("FileType", {
-			pattern = { "alloy" },
-			callback = function(args)
-				vim.treesitter.start(args.buf, "alloy")
-			end,
-		})
-
-		vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
-			pattern = { "*" },
-			callback = function()
-				vim.treesitter.start()
-			end,
-		})
+    vim.api.nvim_create_autocmd("FileType", {
+      callback = function(args)
+        pcall(vim.treesitter.start, args.buf)
+      end,
+    })
 	end,
 }

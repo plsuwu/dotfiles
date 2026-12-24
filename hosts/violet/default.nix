@@ -15,7 +15,9 @@
     nix-ld.enable = true;
     obs.enable = true;
     sound.enable = true;
-    sshd.enable = true;
+    # NOTE: SSH needs authorized key (`users.users.<name>.openssh.authorizedKeys.keys`)
+    #       prior to enabling
+    sshd.enable = false;
     virt.enable = true;
     # noctalia.enable = true;
   };
@@ -26,17 +28,15 @@
     time.timeZone = "Australia/Brisbane";
     system.stateVersion = "25.11";
     i18n.defaultLocale = "en_US.UTF-8";
+
     services.fstrim.enable = true;
-
-    nixpkgs.config = {
-      allowUnfree = true;
-      permittedInsecurePackages = [
-        "pnpm-10.29.2"
-      ];
-    };
-
+    nixpkgs.config.allowUnfree = true;
     nix.settings = {
       download-buffer-size = 524288000;
+      extra-substituters = [ "https://noctalia.cachix.org" ];
+      extra-trusted-public-keys = [
+        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      ];
       experimental-features = [
         "nix-command"
         "flakes"

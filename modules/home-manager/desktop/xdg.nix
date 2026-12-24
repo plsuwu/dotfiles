@@ -2,7 +2,6 @@
   pkgs,
   lib,
   config,
-  inputs,
   ...
 }:
 let
@@ -13,19 +12,22 @@ in
   config = lib.mkIf (cfg.enable && isLinux) {
     xdg.portal = {
       enable = true;
-      configPackages = with pkgs; [
-        xdg-desktop-portal-wlr
-        xdg-desktop-portal-gtk
-        xdg-desktop-portal-hyprland
-      ];
-
+      # The Hyprland module adds xdg-desktop-portal-hyprland itself.
       extraPortals = with pkgs; [
-        xdg-desktop-portal-wlr
         xdg-desktop-portal-gtk
-        xdg-desktop-portal-hyprland
+        gnome-keyring
       ];
 
-      config.common.default = [ "gtk" ];
+      config = {
+        hyprland = {
+          default = [
+            "hyprland"
+            "gtk"
+          ];
+          "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+        };
+        common.default = [ "gtk" ];
+      };
     };
 
     xdg.autostart.enable = true;

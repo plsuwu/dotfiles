@@ -2,32 +2,23 @@
   description = "flake :)";
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    nur.url = "github:nix-community/NUR";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nh = {
-      url = "github:nix-community/nh";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    luciole.url = "github:noctalia-dev/luciole";
     noctalia = {
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    luciole.url = "github:noctalia-dev/luciole/cachix";
+    noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/cachix";
     noctalia-plugins = {
       url = "github:noctalia-dev/official-plugins";
       flake = false;
-    };
-    noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -58,6 +49,11 @@
             {
               networking.hostName = host;
               nixpkgs.overlays = import ./overlays;
+
+              _module.args = {
+                hostname = host;
+                username = builtins.head users;
+              };
             }
             ./hosts/${host}
             ./modules/nixos
@@ -66,17 +62,22 @@
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.extraSpecialArgs = { inherit inputs; };
+              environment.pathsToLink = [
+                "/share/applications"
+                "/share/xdg-desktop-portal"
+              ];
               home-manager.users = nixpkgs.lib.genAttrs users (username: {
                 imports = [ ./users/${username}/home.nix ];
                 _module.args.username = username;
               });
             }
           ]
-          ++ map (username: {
-            imports = [ ./users/${username}/nixos.nix ];
-            _module.args.username = username;
-            _module.args.hostname = host;
-          }) users;
+          ++ map (
+            username:
+            nixpkgs.lib.modules.importApply ./users/${username}/nixos.nix {
+              inherit username;
+            }
+          ) users;
         };
     in
     {

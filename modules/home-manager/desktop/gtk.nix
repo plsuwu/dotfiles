@@ -21,14 +21,15 @@ in
         package = pkgs.tokyonight-gtk-theme;
       };
 
-      # TODO find a nice icon package, perhaps...
       iconTheme = {
-        name = "Adwaita-dark";
+        name = "Adwaita";
         package = pkgs.adwaita-icon-theme;
       };
 
       gtk4.theme = config.gtk.theme;
     };
+
+    xdg.configFile."gtk-4.0/gtk.css".force = true;
 
     dconf = {
       settings = {

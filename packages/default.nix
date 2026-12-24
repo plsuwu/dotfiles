@@ -10,7 +10,6 @@ with pkgs;
   gawk
   curl
   wget
-  git
 
   jq
   ripgrep

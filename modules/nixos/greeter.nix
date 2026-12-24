@@ -3,6 +3,7 @@
   config,
   pkgs,
   inputs,
+  username,
   ...
 }:
 let
@@ -15,16 +16,9 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    environment.pathsToLink = [
-      "/share/applications"
-      "/share/xdg-desktop-portal"
-    ];
-
-    programs.hyprland.enable = true;
-
     services.displayManager.noctalia-greeter = {
       enable = true;
-      passwordless-sync-users = [ "please" ];
+      passwordless-sync-users = [ username ];
       settings = {
         cursor = {
           theme = "myramors";

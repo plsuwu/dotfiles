@@ -5,10 +5,10 @@ final: prev: {
       platform = "${prev.stdenv.hostPlatform.node.platform}-${prev.stdenv.hostPlatform.node.arch}";
     in
     {
-      version = "2.1.340";
+      version = "2.1.357";
       src = prev.fetchurl {
         url = "https://downloads.claude.ai/claude-code-releases/${finalAttrs.version}/${platform}/claude.zst";
-        sha256 = "sha256-/uKYEolPWi+Ez03DuIhVWNWV2BDrC5zCP6sWSU/PEIM=";
+        sha256 = "sha256-yBthNJeZjEWy6H37BBajWu++BlanQBoFuY1LEIAy0t8=";
       };
     }
   );

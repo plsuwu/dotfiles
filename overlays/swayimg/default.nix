@@ -1,7 +1,7 @@
 final: prev: {
   swayimg = prev.swayimg.overrideAttrs (
     finalAttrs: prevAttrs: {
-      version = "v5.5";
+      version = "5.7";
       src = prev.fetchFromGitHub {
         owner = "artemsen";
         repo = "swayimg";

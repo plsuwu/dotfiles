@@ -1,7 +1,7 @@
+{ username }:
 {
   inputs,
   pkgs,
-  username,
   config,
   lib,
   ...
@@ -14,13 +14,21 @@
       "wheel"
       "networkmanager"
     ]
+    ++ lib.optional config.hardware.i2c.enable config.hardware.i2c.group
     ++ lib.optional config.systemModules.docker.enable "docker"
-    ++ lib.optional config.systemModules.virt.enable "libvirtd";
+    ++ lib.optional config.systemModules.virt.enable "libvirtd"
+    ++ lib.optional config.programs.gamemode.enable "gamemode";
+
   };
 
   nix.registry.pls.flake = inputs.self;
 
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    # avoid running `compinit` multiple times
+    enableGlobalCompInit = false;
+    promptInit = "";
+  };
   environment.variables = {
     XDG_DATA_HOME = "$HOME/.local/share";
   };
@@ -34,13 +42,6 @@
     };
   };
 
-  # services.solaar = {
-  #   enable = true;
-  #   window = "hide";
-  #   batteryIcons = "regular";
-  #   extraArgs = "";
-  # };
-
   environment.systemPackages = with pkgs; [
     reaper
 
@@ -49,18 +50,23 @@
 
     umu-launcher
     winetricks
-    protontricks
     protonup-qt
-    wine64
-    wine64Packages.full
-    wine64Packages.waylandFull
+    wine64Packages.full # supports both X11 and Wayland
   ];
 
   programs = {
     steam = {
       enable = true;
       package = pkgs.steam;
+      extraCompatPackages = [ pkgs.proton-ge-bin ];
+      protontricks.enable = true;
     };
-    gamemode.enable = true;
+    gamemode = {
+      enable = true;
+      settings.general.renice = 10;
+    };
   };
+
+  # recent Wine/Proton use /dev/ntsync for Windows sync primitives when it exists.
+  boot.kernelModules = [ "ntsync" ];
 }

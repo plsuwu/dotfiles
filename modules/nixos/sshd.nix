@@ -38,7 +38,6 @@ in
       ];
 
       settings = {
-        UsePAM = false;
         PermitRootLogin = "no";
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;

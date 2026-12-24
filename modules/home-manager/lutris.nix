@@ -18,10 +18,7 @@ in
       steamPackage = pkgs.steam;
 
       protonPackages = [ pkgs.proton-ge-bin ];
-      winePackages = [
-        pkgs.wine64Packages.full
-        pkgs.wine64Packages.waylandFull
-      ];
+      winePackages = [ pkgs.wine64Packages.full ];
       defaultWinePackage = pkgs.proton-ge-bin;
       extraPackages = with pkgs; [
         mangohud
@@ -36,7 +33,10 @@ in
           esync = true;
           fsync = true;
         };
-        # system = {};
+        # "Default installation folder" for Wine games. Lutris's install flow uses
+        # `<game_path>/<game-slug>` as each game's own prefix, so this keeps prefixes
+        # off the NTFS drive (system.yml still sets /data/shared/Games for other runners).
+        system.game_path = "/data/Games";
       };
     };
     # xdg.desktopEntries."net.lutris.Lutris" = {

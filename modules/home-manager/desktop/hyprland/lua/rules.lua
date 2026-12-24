@@ -1,6 +1,32 @@
-for i = 1, 10, 1 do
-  hl.workspace_rule({ workspace = tostring(i), persistent = true })
+local WORKSPACES = 10
+
+local function pin_workspaces()
+	for i = 1, WORKSPACES do
+		local ws = hl.get_workspace(i)
+		local mon = ws and ws.monitor
+		hl.workspace_rule({ workspace = tostring(i), persistent = true, monitor = mon and mon.name or nil })
+	end
 end
+
+local function first_hidden_workspace()
+	for i = 1, WORKSPACES do
+		local ws = hl.get_workspace(i)
+		if ws == nil or not ws.visible then
+			return i
+		end
+	end
+end
+
+pin_workspaces()
+
+hl.on("monitor.added", function(mon)
+	local active = mon.active_workspace
+	if active ~= nil and active.id ~= nil and active.id > WORKSPACES then
+		mon:set_workspace(first_hidden_workspace())
+	end
+
+	pin_workspaces()
+end)
 
 hl.window_rule({
 	match = {
@@ -90,7 +116,6 @@ hl.window_rule({
 	move = { 35, 260 },
 })
 
--- idk if this words teehee :3
 hl.window_rule({
 	match = {
 		class = "^(.*):dialog$",

@@ -8,21 +8,11 @@ let
   cfg = config.systemModules.virt;
 in
 {
-  imports = [
-    ./inetsim
-  ];
-
   options.systemModules.virt = {
     enable = lib.mkEnableOption "virt";
-    inetsim = lib.mkOption {
-      type = lib.types.bool;
-      default = true;
-    };
   };
 
   config = lib.mkIf cfg.enable {
-    # This no-host-IP bridge carries transparent proxy replies with public
-    # source addresses. Host reverse-path routing is not meaningful for peers.
     networking.firewall.extraReversePathFilterRules = ''
       iifname "virbr-mal" accept comment "analysis-lab bridge peer traffic"
     '';
@@ -57,17 +47,36 @@ in
       systemPackages = [
         pkgs.virt-manager
         pkgs.dmidecode
-        pkgs.inetsim
         pkgs.mitmproxy
       ];
       etc."qemu/firmware".source =
         "${config.virtualisation.libvirtd.qemu.package}/share/qemu/firmware";
     };
 
-    networking.firewall.interfaces."virbr0".allowedTCPPortRanges = [
+    networking.firewall.interfaces = lib.mkMerge [
+      (lib.genAttrs
+        [
+          "virbr0"
+          "virbr1"
+          "virbr2"
+        ]
+        (_: {
+          allowedTCPPorts = [ 53 ];
+          allowedUDPPorts = [
+            53
+            67
+          ];
+        })
+      )
+
+      # virbr1 is the bridge of the `nat100` network.
       {
-        from = 8000;
-        to = 10000;
+        "virbr1".allowedTCPPortRanges = [
+          {
+            from = 8000;
+            to = 10000;
+          }
+        ];
       }
     ];
   };

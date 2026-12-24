@@ -24,6 +24,9 @@
   boot.initrd.kernelModules = [ ];
   boot.extraModulePackages = [ ];
 
+  hardware.cpu.intel.updateMicrocode = true;
+  hardware.i2c.enable = true;
+
   swapDevices = [
     { device = "/dev/disk/by-uuid/7517fe9c-ff28-445c-8223-4b301e1a4e39"; }
   ];
@@ -32,8 +35,8 @@
     device = "/dev/disk/by-uuid/C5D5-F030";
     fsType = "vfat";
     options = [
-      "fmask=0022"
-      "dmask=0022"
+      "fmask=0077"
+      "dmask=0077"
     ];
   };
 
@@ -47,25 +50,17 @@
     fsType = "ext4";
   };
 
-  # fileSystems."/data/shared" = {
-  #   device = "/dev/disk/by-uuid/EE37-6447";
-  #   fsType = "exfat";
-  #   depends = [ "/data" ];
-  #   options = [
-  #     "uid=1000"
-  #     "gid=1000"
-  #   ];
-  # };
-
   boot.supportedFilesystems = [ "ntfs" ];
   fileSystems."/data/shared" = {
     device = "/dev/disk/by-uuid/4C03820E768D9B4B";
-    fsType = "ntfs-3g";
+    fsType = "ntfs3";
+    noCheck = true;
     options = [
       "rw"
       "uid=1000"
       "gid=100"
       "umask=022"
+      "windows_names"
       "nofail"
     ];
   };

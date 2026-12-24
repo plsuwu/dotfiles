@@ -1,0 +1,12 @@
+--- a/src/shell/bar/widgets/workspaces_widget.cpp
++++ b/src/shell/bar/widgets/workspaces_widget.cpp
+@@ -231,6 +231,9 @@
+     for (auto* output : selected) {
+       appendWorkspaces(output);
+     }
++    std::ranges::stable_sort(current, {}, [](const WorkspaceState& state) -> const auto& {
++      return state.workspace.coordinates;
++    });
+   }
+ 
+   if (!m_cachedState.empty() && !current.empty() && !std::ranges::any_of(current, [](const WorkspaceState& state) {

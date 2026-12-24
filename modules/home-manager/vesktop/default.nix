@@ -38,5 +38,8 @@ in
         useQuickCss = false;
       };
     };
+
+    # vesktop rewrites settings.json as a regular file whenever it saves a new setting
+    home.file."${config.xdg.configHome}/vesktop/settings.json".force = true;
   };
 }

@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  username,
   ...
 }:
 let
@@ -11,7 +12,8 @@ in
     enable = lib.mkEnableOption "nh";
     flake = lib.mkOption {
       type = lib.types.str;
-      default = "/home/please/src/dotfiles";
+      default = "${config.users.users.${username}.home}/src/dotfiles";
+      defaultText = lib.literalExpression ''"''${config.users.users.''${username}.home}/src/dotfiles"'';
       description = "flake.nix used to build the configuration";
     };
   };

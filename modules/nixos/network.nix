@@ -1,10 +1,13 @@
 {
+  config,
   lib,
   pkgs,
+  username,
   ...
 }:
 let
-  mkOVPNPath = name: "config /home/please/Documents/OVPN/${name}.ovpn";
+  inherit (config.users.users.${username}) home;
+  mkOVPNPath = name: "config ${home}/Documents/OVPN/${name}.ovpn";
 in
 {
   networking = {
@@ -18,29 +21,30 @@ in
     firewall = {
       enable = lib.mkDefault true;
       logReversePathDrops = true;
-      allowedUDPPorts = [ 53 67 ];
-      allowedTCPPorts = [
-        53
-
-        5173
-        4321
-      ];
     };
   };
 
   networking.nftables.enable = true;
+  services.resolved = {
+    enable = true;
+    settings.Resolve = {
+      DNS = "127.0.0.1";
+      Domains = "~htb";
+    };
+  };
 
   services.dnsmasq = {
     enable = true;
+    resolveLocalQueries = false;
     settings = {
       hostsdir = "/var/lib/htb-hosts";
       listen-address = "127.0.0.1";
       bind-interfaces = true;
-      server = [ "1.1.1.1" ];
+      no-resolv = true;
+      local = "/htb/";
     };
   };
 
-  networking.nameservers = [ "127.0.0.1" ];
   systemd.tmpfiles.rules = [ "d /var/lib/htb-hosts 0775 root wheel -" ];
 
   services.mullvad-vpn.enable = true;

@@ -1,0 +1,457 @@
+config_version = 20
+
+[audio]
+enable_sounds = false
+
+[bar]
+order = [ "default" ]
+
+    [bar.default]
+    background_opacity = 0.099999997764825821
+    capsule_thickness = 0.10000000149011612
+    center = []
+    color = "on_primary"
+    concave_edge_corners = false
+    contact_shadow = true
+    end = [ "tray", "Spacer", "notifications", "network", "volume", "Spacer", "date", "clock" ]
+    font_family = "Inter SemiBold"
+    font_weight = 600
+    hover_highlight = false
+    icon_color = "on_primary"
+    margin_ends = "0%"
+    padding = 15
+    panel_overlap = 2
+    radius = 0
+    scale = 0.7500000037252903
+    start = [ "session", "Spacer_small", "workspaces", "Spacer" ]
+    thickness = 28
+    widget_spacing = 8
+
+[battery.device."/org/freedesktop/UPower/devices/battery_hidpp_battery_0"]
+warning_threshold = 15
+
+[battery.device."/org/freedesktop/UPower/devices/mouse_hidpp_battery_0"]
+warning_threshold = 10
+
+[brightness]
+enable_ddcutil = true
+minimum_brightness = 0.14999999664723873
+sync_all_monitors = true
+
+[control_center]
+hidden_tabs = [ "bluetooth", "weather" ]
+width = 800
+
+    [control_center.calendar]
+    show_events_card = false
+
+    [control_center.media]
+    show_visualizer = false
+
+    [[control_center.shortcuts]]
+    type = "wifi"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
+
+    [[control_center.shortcuts]]
+    type = "power_profile"
+
+    [[control_center.shortcuts]]
+    type = "noctalia/screen_recorder:toggle"
+
+[desktop_widgets]
+enabled = false
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
+
+[dock]
+concave_edge_corners = false
+launcher_position = "end"
+radius = 0
+show_dots = true
+
+[idle]
+pre_action_fade_seconds = 5
+
+[location]
+auto_locate = true
+
+[lockscreen]
+edge_smoothness = 0.0
+fingerprint = false
+transition = []
+transition_duration = 100
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@DP-1",
+    "lockscreen-login-box@DP-2",
+    "lockscreen-login-box@DP-3",
+    "lockscreen-widget-0000000000000001"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 24
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1258.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 70.0
+    box_width = 400.0
+    cx = 1280.0
+    cy = 1258.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 1.0
+        background_radius = 0.0
+        center_password_text = true
+        input_opacity = 1.0
+        input_radius = 0.0
+        layout = "compact"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 540.0
+    cy = 1738.0
+    output = "DP-3"
+    placement_height = 1920.0
+    placement_width = 1080.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 256.0
+    box_width = 560.0
+    cx = 792.0
+    cy = 408.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background = false
+        center_text = true
+        clock_style = "digital"
+        color = "on_error"
+        font_family = "FOT-ロダンNTLG Pro M"
+        shadow = true
+
+[nightlight]
+force = true
+temperature_day = 10000
+temperature_night = 1400
+
+[notification]
+colorize_icons = true
+newest_on_edge = true
+
+[osd]
+orientation = "vertical"
+position = "top_right"
+position_vertical = "top_right"
+
+    [osd.kinds]
+    bluetooth = false
+    custom = false
+    keyboard_backlight = false
+    lock_keys = false
+    media = false
+    media_volume = false
+    power_profile = false
+    privacy = false
+
+[plugin_settings."noctalia/bitwarden"]
+copy_field = "pick"
+fields_placement = "attached"
+fields_position = "bottom_left"
+gen_passphrase_words = 5
+gen_special = true
+hide_actions_when_searching = true
+serve_port = 10370
+vault_timeout = "never"
+
+[plugin_settings."noctalia/screen_recorder"]
+color_range = "full"
+copy_to_clipboard = true
+glyph_recording = "video-filled"
+video_codec = "av1"
+video_qp = 20
+video_source = "region"
+
+[plugin_settings."notfinaldev/web-search"]
+links = [ "GitHub|https://github.com", "YouTube|https://youtube.com" ]
+
+[plugin_settings."oldirtty/color_picker"]
+lowercase-hex = true
+panel_placement = "attached"
+panel_position = "auto"
+picker_tool = "grim_slurp"
+
+[plugins]
+enabled = []
+
+[shell]
+app_icon_source = "window"
+circular_avatar = false
+clipboard_enabled = false
+clipboard_keep_from_closed_apps = false
+panel_anchor_bar = "default"
+password_style = "random"
+polkit_agent = true
+polkit_colorize_icons = true
+popup_shadows = false
+screen_time_colorize_icons = true
+
+    [shell.animation]
+    enabled = false
+
+    [shell.greeter_sync]
+    auto_sync = true
+
+    [shell.launcher]
+    category_icons_only = true
+    width = 820
+
+    [shell.panel]
+    borders = false
+    control_center_placement = "floating"
+    control_center_position = "top_center"
+    launcher_position = "top_center"
+    open_near_click_control_center = true
+    session_placement = "floating"
+    session_position = "center"
+    shadow = false
+    transparency_mode = "glass"
+
+    [shell.screen_corners]
+    size = 1
+
+    [shell.screenshot]
+    directory = "/home/please/Pictures/Screenshots"
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 0.0
+    enabled = false
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
+
+    [shell.shadow]
+    alpha = 0.0
+
+    [shell.window_switcher]
+    show_all_outputs = false
+    show_app_icon = false
+    show_caption = false
+    show_count = false
+
+[system.monitor]
+enabled = false
+
+[theme]
+builtin = "Dracula"
+community_palette = "Mine"
+custom_palette = "bibi-rb"
+mode = "auto"
+source = "wallpaper"
+wallpaper_scheme = "m3-rainbow"
+
+[wallpaper]
+fill_mode = "repeat"
+transition = []
+transition_duration = 100
+
+    [wallpaper.default]
+    path = "/home/please/Pictures/wallpapers/bibi.jpeg"
+
+    [wallpaper.last]
+    path = "/home/please/Pictures/wallpapers/bibi.jpeg"
+
+    [wallpaper.monitors.DP-1]
+    path = "/home/please/Pictures/wallpapers/bibi.jpeg"
+
+    [wallpaper.monitors.DP-2]
+    path = "/home/please/Pictures/wallpapers/bibi.jpeg"
+
+    [wallpaper.monitors.DP-3]
+    path = "/home/please/Pictures/wallpapers/bibi.jpeg"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/please/Pictures/wallpapers/bibi.jpeg"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-monochrome"
+
+[widget.Spacer]
+length = 45
+type = "spacer"
+
+[widget.Spacer_small]
+type = "spacer"
+
+[widget.active_window]
+colorize_icons = true
+display = "text_only"
+enabled = false
+font_family = "FOT-ロダンNTLG Pro EB"
+icon_size = 20
+interactive = false
+min_length = 1
+scale = 0.90000000000000013
+show_glyph = false
+title_scroll = "on_hover"
+
+[widget.bluetooth]
+enabled = false
+
+[widget.clock]
+format = "{:%H:%M %p}"
+
+[widget.color_picker]
+enabled = false
+
+[widget.date]
+font_scale = 1.02
+format = "{:%a %b %d}"
+
+[widget.media]
+art_size = 25
+hide_when_no_media = true
+peek = true
+peek_delay_ms = 300
+show_glyph = false
+title_scroll = "on_hover"
+
+[widget.network]
+anchor = true
+peek = true
+peek_delay_ms = 50
+show_vpn_label = true
+vpn_status = "both"
+
+[widget.session]
+color = "on_primary_container"
+icon_color = "on_primary_container"
+scale = 1.05
+
+[widget.tray]
+detached_panel = true
+drawer_item_size = 14.0
+
+[widget.volume]
+show_label = false
+
+[widget.workspaces]
+active_pill_size = 2.6000000000000001
+color = "on_primary_container"
+empty_color = "primary"
+focused_color = "#8B2938"
+focused_output_only = true
+font_family = "Inter SemiBold"
+icon_color = "on_primary_container"
+label_source = "name"
+labels_only_when_occupied = true
+monitors = [ "*" ]
+occupied_color = "on_secondary"
+pill_scale = 0.75
+scale = 0.69999999999999996
+show_glyph = false
+show_icons = false
+show_labels = false
+urgent_color = "#EDC75E"

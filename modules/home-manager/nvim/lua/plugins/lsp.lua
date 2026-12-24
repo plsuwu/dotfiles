@@ -68,35 +68,15 @@ return {
 			})
 
 			local servers = {
-				gopls = {},
-
 				astro = {},
 				tailwindcss = {},
 				cssls = {},
-				r_language_server = {},
-
-				ts_ls = {},
+				tsc = {}, -- ts_ls = {},
 				svelte = {},
 				ruff = {},
 				clangd = {},
 				nixd = {},
 
-				qmlls = {
-					cmd = { "qmlls", "-E" },
-					filetypes = { "qml", "qmljs" },
-					root_markers = { ".qmlls.ini", "shell.qml", ".git" },
-				},
-
-				lemminx = {
-					settings = {
-						xml = {
-							format = {
-								enabled = true,
-								maxLineWidth = 100,
-							},
-						},
-					},
-				},
 				rust_analyzer = {
 					settings = {
 						["rust-analyzer"] = {
@@ -104,6 +84,7 @@ return {
 						},
 					},
 				},
+
 				pylsp = {
 					settings = {
 						pylsp = {
@@ -123,8 +104,6 @@ return {
 							local path = client.workspace_folders[1].name
 							if
 								path ~= vim.fn.stdpath("config")
-								-- `vim.uv.fs_stat` is allegedly undefined ://
-								---@diagnostic disable-next-line: undefined-field
 								and (vim.uv.fs_stat(path .. "/.luarc.json") or vim.uv.fs_stat(path .. "/.luarc.jsonc"))
 							then
 								return

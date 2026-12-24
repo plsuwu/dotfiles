@@ -6,7 +6,6 @@
 }:
 {
   imports = [
-    ./awww
     ./hyprland
     ./swayimg
     ./waybar
@@ -17,7 +16,6 @@
     ./polkit.nix
     ./qt.nix
     ./screenshot.nix
-    ./swaync.nix
     ./xdg.nix
   ];
 
