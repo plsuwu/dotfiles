@@ -7,7 +7,7 @@ enable_sounds = false
 order = [ "default" ]
 
     [bar.default]
-    background_opacity = 0.099999997764825821
+    background_opacity = 0.09999999776482582
     capsule_thickness = 0.10000000149011612
     center = []
     color = "on_primary"
@@ -348,7 +348,7 @@ enabled = false
 builtin = "Dracula"
 community_palette = "Mine"
 custom_palette = "bibi-rb"
-mode = "auto"
+mode = "dark"
 source = "wallpaper"
 wallpaper_scheme = "m3-rainbow"
 
@@ -358,19 +358,19 @@ transition = []
 transition_duration = 100
 
     [wallpaper.default]
-    path = "/home/please/Pictures/wallpapers/bibi.jpeg"
+    path = "/home/please/Pictures/wallpapers/bibi2.png"
 
     [wallpaper.last]
-    path = "/home/please/Pictures/wallpapers/bibi.jpeg"
+    path = "/home/please/Pictures/wallpapers/bibi2.png"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/please/Pictures/wallpapers/bibi.jpeg"
+    path = "/home/please/Pictures/wallpapers/bibi2.png"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/please/Pictures/wallpapers/bibi.jpeg"
+    path = "/home/please/Pictures/wallpapers/bibi2.png"
 
     [wallpaper.monitors.DP-3]
-    path = "/home/please/Pictures/wallpapers/bibi.jpeg"
+    path = "/home/please/Pictures/wallpapers/bibi2.png"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -393,7 +393,7 @@ font_family = "FOT-ロダンNTLG Pro EB"
 icon_size = 20
 interactive = false
 min_length = 1
-scale = 0.90000000000000013
+scale = 0.9000000000000001
 show_glyph = false
 title_scroll = "on_hover"
 
@@ -438,7 +438,7 @@ drawer_item_size = 14.0
 show_label = false
 
 [widget.workspaces]
-active_pill_size = 2.6000000000000001
+active_pill_size = 2.6
 color = "on_primary_container"
 empty_color = "primary"
 focused_color = "#8B2938"
@@ -450,7 +450,7 @@ labels_only_when_occupied = true
 monitors = [ "*" ]
 occupied_color = "on_secondary"
 pill_scale = 0.75
-scale = 0.69999999999999996
+scale = 0.7
 show_glyph = false
 show_icons = false
 show_labels = false
