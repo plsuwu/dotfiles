@@ -10,8 +10,7 @@ hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 
--- this doesn't work as well as i had hoped but its
--- kind of useful i suppose...
+-- this doesn't work as well as i had hoped but its kind of useful, i suppose
 local function get_store_path(pkg)
 	local cmd = string.format("realpath $(which %s)", pkg)
 	local f = assert(io.popen(cmd, "r"))

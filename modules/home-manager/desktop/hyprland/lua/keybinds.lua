@@ -13,8 +13,6 @@ local K = {
 	mod_ctrl = "SUPER + CTRL",
 }
 
--- i am NOT interested in typing out `mod .. " + [key]"
--- 30,000 times
 local function chord(m, k)
 	return m .. " + " .. k
 end

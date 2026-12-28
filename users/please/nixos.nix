@@ -51,7 +51,7 @@
     umu-launcher
     winetricks
     protonup-qt
-    wine64Packages.full # supports both X11 and Wayland
+    wine64Packages.full
   ];
 
   programs = {
@@ -67,6 +67,6 @@
     };
   };
 
-  # recent Wine/Proton use /dev/ntsync for Windows sync primitives when it exists.
+  # recent wine/proton builds can use /dev/ntsync for Windows sync primitives
   boot.kernelModules = [ "ntsync" ];
 }

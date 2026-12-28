@@ -12,7 +12,7 @@ in
   config = lib.mkIf (cfg.enable && isLinux) {
     xdg.portal = {
       enable = true;
-      # The Hyprland module adds xdg-desktop-portal-hyprland itself.
+      # hyprland module adds xdg-desktop-portal-hyprland itself
       extraPortals = with pkgs; [
         xdg-desktop-portal-gtk
         gnome-keyring

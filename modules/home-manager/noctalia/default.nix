@@ -28,8 +28,7 @@ in
     programs.noctalia = {
       enable = true;
 
-      # patch to order workspaces statically by number instead of grouping
-      # them by monitor
+      # patch to order workspaces statically by number instead of grouping them by monitor
       package =
         inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
           (prev: {

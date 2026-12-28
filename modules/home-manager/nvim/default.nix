@@ -5,9 +5,7 @@
   ...
 }:
 let
-  luaPath = "src/new/modules/home-manager/nvim/lua";
-
-  # TODO trim down this plugin list (if bothered)
+  # luaPath = "src/new/modules/home-manager/nvim/lua";
   plugins = with pkgs.vimPlugins; [
     lazy-nvim
     lazydev-nvim
@@ -28,7 +26,6 @@ let
     tokyonight-nvim
     nvim-lspconfig
     nvim-web-devicons
-    # nvim-code-action-menu
 
     fidget-nvim
     todo-comments-nvim

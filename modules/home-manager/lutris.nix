@@ -33,18 +33,15 @@ in
           esync = true;
           fsync = true;
         };
-        # "Default installation folder" for Wine games. Lutris's install flow uses
-        # `<game_path>/<game-slug>` as each game's own prefix, so this keeps prefixes
-        # off the NTFS drive (system.yml still sets /data/shared/Games for other runners).
-        system.game_path = "/data/Games";
+
+        system = {
+          game_path = "/data/Games";
+          env = {
+            UMU_CONTAINER_NSENTER = "1";
+            PRESSURE_VESSEL_FILESYSTEMS_RW = "/data/Games/cheat-engine";
+          };
+        };
       };
     };
-    # xdg.desktopEntries."net.lutris.Lutris" = {
-    #   name = "Lutris";
-    #   exec = "env WINEPREFIX=/data/shared/__gamedata/.main lutris %U";
-    #   icon = "net.lutris.Lutris";
-    #   categories = [ "Game" ];
-    #   mimeType = [ "x-scheme-handler/lutris" ];
-    # };
   };
 }

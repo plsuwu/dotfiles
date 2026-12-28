@@ -35,29 +35,6 @@ hl.window_rule({
 	float = true,
 })
 
-local function trim_end_matches(s)
-	local suffix = " — Zen Browser"
-	return (s:gsub(suffix, ""))
-end
-
-local PTITLES = {
-	["Sign in - Google Accounts"] = true,
-	["Extension: (Bitwarden Password Manager) - Bitwarden"] = true,
-}
-
-local function title_matches(title)
-	return PTITLES[trim_end_matches(title)]
-end
-
-hl.on("window.title", function(w)
-	if w ~= nil and title_matches(w.title) then
-		if hl.get_window(w).floating ~= true then
-			hl.dispatch(hl.dsp.window.float({ action = "set", window = w }))
-			hl.dispatch(hl.dsp.window.resize({ window = w, x = 350, y = 680 }))
-		end
-	end
-end)
-
 hl.window_rule({
 	match = {
 		title = "^(Virtual Machine Manager)$",
@@ -78,7 +55,6 @@ hl.window_rule({
 		class = "^(vesktop)$",
 	},
 	workspace = "10",
-	monitor = "DP-3",
 })
 
 hl.window_rule({
@@ -170,7 +146,8 @@ hl.window_rule({
 	border_size = 0,
 })
 
--- remidner & toast notifications: float pinned bottom-center, dont steal focus
+-- reminder/toast notifications are floated and pinned bottom-center;
+-- they also shouldn't steal focus.
 hl.window_rule({
 	match = {
 		title = "zoom_linux_float_message_reminder",
@@ -179,4 +156,23 @@ hl.window_rule({
 	float = true,
 	move = { "monitor_w*0.5-180", "monitor_h-200" },
 	border_size = 0,
+})
+
+-- cheat engine has a blank white "master" window that SHOULD be 0x0
+-- but it isn't...
+hl.window_rule({
+	name = "hide-cheat-engine-owner-window",
+	match = {
+		class = "^(cheatengine-.*)$",
+		title = "^(Cheat Engine)$",
+		xwayland = true,
+	},
+	float = true,
+	no_focus = true,
+	no_initial_focus = true,
+	opacity = "0.0 override 0.0 override 0.0 override",
+	decorate = false,
+	no_shadow = true,
+	no_blur = true,
+	no_anim = true,
 })
