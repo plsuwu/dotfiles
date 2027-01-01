@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   config,
   lib,
@@ -10,26 +11,19 @@ let
 in
 {
   config = lib.mkIf (cfg.enable && isLinux) {
-    xdg.desktopEntries.thunar = {
-      name = "Thunar";
-      exec = "${pkgs.thunar}/bin/thunar";
+    xdg.desktopEntries.luciole = {
+      name = "Luciole";
+      exec = "${
+        inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+      }/bin/luciole";
     };
 
     xdg.mimeApps = {
       enable = true;
       defaultApplications = {
-        "inode/directory" = [ "thunar.desktop" ];
-        "application/x-gnome-saved-search" = [ "thunar.desktop" ];
+        "inode/directory" = [ "luciole.desktop" ];
+        "application/x-gnome-saved-search" = [ "luciole.desktop" ];
       };
     };
-
-    # dconf = {
-    #   settings = {
-    #     "org/gnome/desktop/applications/terminal" = {
-    #       exec = "alacritty";
-    #       # exec-arg = ""; # argument
-    #     };
-    #   };
-    # };
   };
 }

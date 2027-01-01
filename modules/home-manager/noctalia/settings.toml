@@ -350,7 +350,7 @@ community_palette = "Mine"
 custom_palette = "bibi-rb"
 mode = "dark"
 source = "wallpaper"
-wallpaper_scheme = "m3-rainbow"
+wallpaper_scheme = "m3-monochrome"
 
 [wallpaper]
 fill_mode = "repeat"
@@ -377,6 +377,9 @@ transition_duration = 100
     path = "/home/please/Pictures/wallpapers/bibi.jpeg"
     theme_mode = "dark"
     wallpaper_scheme = "m3-monochrome"
+
+    [[wallpaper.favorite]]
+    path = "/home/please/Pictures/wallpapers/bibi2.png"
 
 [widget.Spacer]
 length = 45

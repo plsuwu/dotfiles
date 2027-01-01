@@ -26,9 +26,6 @@
           overlays = [ (import rust-overlay) ];
         };
 
-        # NOTE using nightly because:
-        #   - i'm kind of a fan of Polonius
-        #   - we also build stdlib from source by default
         toolchainFor =
           p:
           p.rust-bin.selectLatestNightlyWith (
@@ -44,7 +41,20 @@
         devShells.default = craneLib.devShell {
           packages = with pkgs; [
             pkg-config
+            mold
+            clang
           ];
+          
+          # i assume this does what i want but idk
+          shellHook = ''
+          if [ ! -f ".cargo/config.toml" ]; then
+            cat <<-EOF > .cargo/config.toml
+              [target.x86_64-unknown-linux-gnu]
+              linker = "clang"
+              rustflags = [ "-C", "link-arg=-fuse-ld=$(which mold)"]
+            EOF
+          fi
+          '';
         };
       }
     );
